@@ -5,6 +5,7 @@ import { getPublishedSeminarSlugs } from "@/server/queries/seminars";
 import { getPublishedPosts } from "@/server/queries/blog";
 import { getNotices } from "@/server/queries/notices";
 import { caseCards } from "@/content/cases";
+import { sectors } from "@/content/sectors";
 
 /**
  * When the fixed pages' content last changed. A lastmod that is always "now"
@@ -60,5 +61,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...staticPages, ...casePages, ...seminarPages, ...postPages, ...noticePages];
+  const sectorPages: MetadataRoute.Sitemap = sectors.map((s) => ({
+    url: `${siteConfig.url}/bangladesh-jinzai/${s.slug}`,
+    lastModified: STATIC_CONTENT_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticPages,
+    ...sectorPages,
+    ...casePages,
+    ...seminarPages,
+    ...postPages,
+    ...noticePages,
+  ];
 }

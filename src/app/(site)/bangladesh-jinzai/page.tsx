@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { pageMetadata } from "@/config/seo";
 import { bangladeshPage as c } from "@/content/bangladesh";
 import { faqSections } from "@/content/faq";
+import { sectors, sectorsIntro } from "@/content/sectors";
 import { Container } from "@/components/site/container";
 import { PageHeader } from "@/components/site/page-header";
 import { BgTitle } from "@/components/site/bg-title";
@@ -174,6 +175,25 @@ export default function BangladeshPage() {
                 />
               </div>
               <p className="py-2 text-center font-semibold">{it.title}</p>
+            </li>
+          ))}
+        </ul>
+
+        {/* Sector guides: /bangladesh-jinzai/<slug> */}
+        <h3 className="mt-12 text-center text-xl font-bold md:text-2xl">{sectorsIntro.title}</h3>
+        <p className="text-muted-foreground mx-auto mt-2 max-w-2xl text-center text-sm md:text-base">
+          {sectorsIntro.lead}
+        </p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {sectors.map((s) => (
+            <li key={s.slug}>
+              <Link
+                href={`/bangladesh-jinzai/${s.slug}`}
+                className="border-brand hover:bg-brand-soft flex h-full items-center justify-between gap-2 rounded-xl border-2 bg-white p-4 font-bold transition-colors"
+              >
+                <span>バングラデシュ人材 × {s.name}</span>
+                <ArrowRight className="text-brand size-5 shrink-0" aria-hidden />
+              </Link>
             </li>
           ))}
         </ul>
