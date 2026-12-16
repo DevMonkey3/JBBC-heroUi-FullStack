@@ -3,6 +3,8 @@ import { CdnImage } from "@/components/site/cdn-image";
 import { CtaButton } from "@/components/site/cta-button";
 import { SectionHeading } from "@/components/site/section";
 import { ClientLogos } from "@/components/site/home/client-logos";
+import { CaseCard } from "@/components/site/cases/case-card";
+import { caseCards } from "@/content/cases";
 import { achievements, sixPoints } from "@/content/home";
 
 export function Achievements() {
@@ -28,6 +30,16 @@ export function Achievements() {
                 <Row label={achievements.labels.department} value={a.department} />
                 <Row label={achievements.labels.employees} value={a.employees} />
               </dl>
+            </li>
+          ))}
+        </ul>
+        <h3 className="mt-8 mb-4 text-center text-lg font-bold md:text-xl">
+          {achievements.latestTitle}
+        </h3>
+        <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          {caseCards.slice(0, 3).map((c) => (
+            <li key={c.id}>
+              <CaseCard item={c} />
             </li>
           ))}
         </ul>

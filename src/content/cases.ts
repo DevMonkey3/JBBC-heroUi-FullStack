@@ -29,7 +29,7 @@ export type CaseStory = CaseCard & {
 
 export const casesPage = {
   pill: "solution",
-  title: "導入実績一覧",
+  title: "バングラデシュ人材の成功事例",
   bgWord: "solution",
   intro: [
     "JBBCとグループの送出機関JBBRA（バングラデシュ政府認定 RL-1587）がご支援した、バングラデシュ人材の最新の成功事例です。",

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { shareImage } from "@/config/seo";
-import { cdn } from "@/config/cdn";
+import { cdn, variantUrl } from "@/config/cdn";
+import { getSector } from "@/content/sectors";
 import { caseCards, caseStories, caseDetailText } from "@/content/cases";
 import { Container } from "@/components/site/container";
 import { PageHeader } from "@/components/site/page-header";
@@ -12,6 +14,13 @@ import { CtaButton } from "@/components/site/cta-button";
 import { CaseCard } from "@/components/site/cases/case-card";
 
 type Props = { params: Promise<{ id: string }> };
+
+/** The sector guide that matches a story's field, if there is one. */
+function sectorFor(industry: string) {
+  if (industry.includes("航空")) return getSector("kuko");
+  if (industry.includes("介護")) return getSector("kaigo");
+  return undefined;
+}
 
 // Every case is pre-rendered at build time; unknown ids 404 without a render.
 export const dynamicParams = false;
@@ -26,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!story) return { title: "導入実績" };
   const url = `${siteConfig.url}/cases/${id}`;
   const description = `${story.excerpt}。${story.sections[2]?.body ?? ""}`.slice(0, 120);
-  const title = `${story.title}｜導入実績`;
+  const title = `${story.title}｜バングラデシュ人材の成功事例`;
   return {
     title,
     description,
@@ -38,9 +47,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       siteName: siteConfig.legalNameJa,
       locale: siteConfig.locale,
-      images: [{ url: cdn(story.image), alt: story.alt }, shareImage],
+      // WebP copy: not every social app shows the original format.
+      images: [{ url: variantUrl(story.image, 1200), alt: story.alt }, shareImage],
     },
-    twitter: { card: "summary_large_image", title, description, images: [cdn(story.image)] },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [variantUrl(story.image, 1200)],
+    },
   };
 }
 
@@ -50,9 +65,26 @@ export default async function CaseDetailPage({ params }: Props) {
   if (!story) notFound();
   const t = caseDetailText;
   const related = caseCards.filter((c) => c.id !== id).slice(0, 3);
+  const sector = sectorFor(story.industry);
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: story.title,
+    description: story.excerpt,
+    image: [cdn(story.image)],
+    url: `${siteConfig.url}/cases/${id}`,
+    inLanguage: "ja",
+    author: { "@id": `${siteConfig.url}/#organization` },
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+    about: "バングラデシュ人材",
+  };
 
   return (
     <Container className="pb-12 md:pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
       <PageHeader
         pill="solution"
         title={story.title}
@@ -108,6 +140,18 @@ export default async function CaseDetailPage({ params }: Props) {
           </section>
         ))}
       </div>
+
+      {sector && (
+        <p className="mt-8 text-center">
+          <Link
+            href={`/bangladesh-jinzai/${sector.slug}`}
+            className="border-brand text-brand hover:bg-brand-soft inline-flex items-center gap-2 rounded-full border-2 bg-white px-5 py-3 font-bold"
+          >
+            {sector.name}分野のバングラデシュ人材採用ガイド
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        </p>
+      )}
 
       <h2 className="mt-10 text-center text-2xl font-bold">{t.relatedHeading}</h2>
       <ul className="mt-5 grid grid-cols-1 gap-5 p-4 sm:p-8 md:grid-cols-2 lg:grid-cols-3">

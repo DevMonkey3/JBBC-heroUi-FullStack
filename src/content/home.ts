@@ -56,7 +56,8 @@ export const services = {
 export const achievements = {
   title: "解決してきた実績があります",
   lead: "現在の日本の製造業には外国籍人材の活用は欠かせないものとなっております。当社では、60カ国以上の多様なグローバル人材の派遣が可能です。長期での派遣を可能にするため、万全なサポート体制を準備しています。",
-  cta: { label: "サービス一覧をみる", href: "/cases" },
+  cta: { label: "導入実績・成功事例をみる", href: "/cases" },
+  latestTitle: "バングラデシュ人材の最新の成功事例",
   items: [
     {
       image: "home/solve.avif",
