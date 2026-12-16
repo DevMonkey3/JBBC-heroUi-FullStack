@@ -42,6 +42,7 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
       { label: "お知らせ", href: "/notices" },
       { label: "ブログ", href: "/blog" },
       { label: "送出機関 JBBRA（グループ会社）", href: "https://jbbra.com/" },
+      { label: "バングラデシュ人材の求人サイト Bhalojob", href: "https://bhalojob.com/" },
     ],
   },
   {
