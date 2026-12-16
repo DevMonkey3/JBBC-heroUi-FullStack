@@ -15,10 +15,10 @@ export function CaseCard({ item, soft = false }: { item: CaseCardData; soft?: bo
       <Link href={href} className="relative block aspect-[16/10]">
         <CdnImage
           path={item.image}
-          alt=""
+          alt={item.alt}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover"
+          className="object-cover object-[center_20%]"
         />
         <span className="border-brand text-brand absolute top-3 left-3 rounded-2xl border bg-white px-2 py-1 text-xs">
           {item.tag}
