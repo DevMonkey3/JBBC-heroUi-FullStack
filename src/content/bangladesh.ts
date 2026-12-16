@@ -1,15 +1,65 @@
 /**
  * /bangladesh-jinzai: the pillar page for the search phrase バングラデシュ人材.
  * Facts about the visa routes follow the official sources listed at the
- * bottom (checked 2026-10). Company figures reuse the home-page stats.
+ * bottom (checked 2026-10; sending-organisation rules 2026-12). Company
+ * figures reuse the home-page stats.
  */
+
+import { siteConfig } from "@/config/site";
 
 export const bangladeshPage = {
   pill: "Bangladesh",
   title: "バングラデシュ人材の採用ならJBBC",
   bgWord: "Bangladesh",
   lead: "ジャパンバングラブリッジ株式会社（JBBC）は、東京・新宿本社とバングラデシュ・ダッカの現地法人を自社で運営する人材会社です。特定技能・技能実習（育成就労）・技人国／高度人材の3つのルートで、募集・選考から入国手続き、日本語教育、就業後の定着支援までを一貫してご提供します。",
-  updated: "2026年10月",
+  updated: "2026年12月",
+
+  /** Trust block: Japanese licences plus the sister sending organisation. */
+  group: {
+    title: "日本側の許可とバングラデシュ側の送出機関、両方をグループで",
+    lead: "バングラデシュ人材の採用には、日本側で人材を紹介・支援する会社と、バングラデシュ側で人材を募集・教育して送り出す機関の両方が関わります。JBBCはその両方をグループ内で持っているため、窓口が一つで済み、情報の行き違いが起きません。",
+    items: [
+      {
+        title: "ジャパンバングラブリッジ株式会社（JBBC）",
+        role: "日本法人｜採用のご相談・人材紹介・登録支援",
+        points: [
+          `有料職業紹介事業許可 ${siteConfig.licences.employmentAgency}`,
+          `登録支援機関 ${siteConfig.licences.registeredSupportOrg}`,
+          "東京・新宿本社。受入れ企業様の窓口と、入国後の生活・就労支援を担当",
+        ],
+      },
+      {
+        title: `${siteConfig.sendingOrg.name}（${siteConfig.sendingOrg.short}）`,
+        role: "バングラデシュ法人｜政府認定の送出機関",
+        points: [
+          `バングラデシュ政府認定の送出機関（${siteConfig.sendingOrg.licence}）`,
+          "ダッカで候補者の募集・選考、自社日本語学校と寮での出国前教育",
+          "技能実習・育成就労・特定技能の送り出し手続き（BMET登録など）",
+        ],
+        link: { label: "送出機関JBBRAのサイトを見る", href: siteConfig.sendingOrg.url },
+      },
+    ],
+  },
+
+  /** What a sending organisation is, per route. Facts from the MOJ page in sources. */
+  sendingOrg: {
+    title: "送り出し機関（送出機関）は必要？",
+    items: [
+      {
+        route: "技能実習・育成就労",
+        text: "バングラデシュ政府が認定した送出機関を通じた受入れが必須です。認定のない機関から来た人材は受け入れられません。",
+      },
+      {
+        route: "特定技能",
+        text: "送出機関の利用は任意で、企業様が本人と直接雇用契約を結ぶこともできます。送出機関を利用する場合は、バングラデシュ政府の認定機関であることが条件です。",
+      },
+      {
+        route: "技人国・高度人材",
+        text: "送出機関は不要です。日本の職業紹介の許可を持つ会社からの紹介、または企業様の直接採用となります。",
+      },
+    ],
+    note: "日本国内での人材のあっせんには、職業紹介事業の許可が必要です。JBBCは有料職業紹介の許可を持ち、グループの認定送出機関JBBRAと連携して、どのルートでも適法にご紹介します。",
+  },
 
   reasons: {
     title: "バングラデシュ人材が選ばれる理由",
@@ -198,6 +248,10 @@ export const bangladeshPage = {
 
   sources: [
     { label: "出入国在留管理庁 特定技能総合支援サイト", href: "https://www.ssw.go.jp/" },
+    {
+      label: "出入国在留管理庁 特定技能 バングラデシュに関する情報",
+      href: "https://www.moj.go.jp/isa/applications/ssw/nyuukokukanri06_00110.html",
+    },
     {
       label: "厚生労働省 育成就労制度について",
       href: "https://www.mhlw.go.jp/stf/newpage_000117702_00015.html",

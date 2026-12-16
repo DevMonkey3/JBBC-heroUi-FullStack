@@ -44,6 +44,9 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
+  // Google Search Console ownership (URL-prefix property https://jbbc.co.jp/).
+  // Removing it un-verifies the property.
+  verification: { google: siteConfig.googleSiteVerification },
 };
 
 export const viewport: Viewport = {

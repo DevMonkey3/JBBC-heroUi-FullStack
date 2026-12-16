@@ -41,6 +41,7 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
       { label: "選ばれる理由", href: "/why" },
       { label: "お知らせ", href: "/notices" },
       { label: "ブログ", href: "/blog" },
+      { label: "送出機関 JBBRA（グループ会社）", href: "https://jbbra.com/" },
     ],
   },
   {

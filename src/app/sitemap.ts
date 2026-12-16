@@ -6,13 +6,25 @@ import { getPublishedPosts } from "@/server/queries/blog";
 import { getNotices } from "@/server/queries/notices";
 import { caseCards } from "@/content/cases";
 
+/**
+ * When the fixed pages' content last changed. A lastmod that is always "now"
+ * teaches Google to ignore it, so bump this by hand with content edits.
+ */
+const STATIC_CONTENT_UPDATED = new Date("2026-12-17");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   const staticPages: MetadataRoute.Sitemap = Object.values(pageSeo).map((page) => ({
     url: `${siteConfig.url}${page.path}`,
-    lastModified: now,
+    lastModified: STATIC_CONTENT_UPDATED,
     changeFrequency: page.path === "/" ? "weekly" : "monthly",
-    priority: page.path === "/" ? 1 : page.path === "/privacy" ? 0.3 : 0.7,
+    priority:
+      page.path === "/"
+        ? 1
+        : page.path === "/bangladesh-jinzai"
+          ? 0.9
+          : page.path === "/privacy"
+            ? 0.3
+            : 0.7,
   }));
 
   const [seminars, posts, notices] = await Promise.all([
@@ -43,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const casePages: MetadataRoute.Sitemap = caseCards.map((c) => ({
     url: `${siteConfig.url}/cases/${c.id}`,
-    lastModified: now,
+    lastModified: STATIC_CONTENT_UPDATED,
     changeFrequency: "monthly",
     priority: 0.5,
   }));

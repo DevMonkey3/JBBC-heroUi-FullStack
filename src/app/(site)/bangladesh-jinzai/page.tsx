@@ -19,8 +19,25 @@ export default function BangladeshPage() {
     .flatMap((s) => s.items)
     .filter((i) => (c.faq.questions as readonly string[]).includes(i.q));
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map((i) => ({
+      "@type": "Question",
+      name: i.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: i.bullets ? `${i.a} ${i.bullets.join("、")}` : i.a,
+      },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Container>
         <PageHeader
           pill={c.pill}
@@ -81,6 +98,59 @@ export default function BangladeshPage() {
           </div>
         </Container>
       </div>
+
+      {/* Group: Japanese licences + sister sending organisation */}
+      <Container className="py-12 md:py-16">
+        <h2 className={`${h2} text-center`}>{c.group.title}</h2>
+        <p className="text-muted-foreground mx-auto mt-2 max-w-3xl text-center text-sm md:text-base">
+          {c.group.lead}
+        </p>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {c.group.items.map((g) => (
+            <article
+              key={g.title}
+              className="flex flex-col rounded-2xl bg-white p-6 shadow-md ring-1 ring-black/5"
+            >
+              <h3 className="text-lg font-bold md:text-xl">{g.title}</h3>
+              <p className="text-brand-dark mt-1 text-sm font-semibold">{g.role}</p>
+              <ul className="mt-4 flex-1 space-y-2">
+                {g.points.map((p) => (
+                  <li key={p} className="flex items-start gap-2 text-sm text-gray-700">
+                    <CheckCircle2 className="text-brand mt-0.5 size-4 shrink-0" aria-hidden />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              {"link" in g && (
+                <a
+                  href={g.link.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-brand mt-5 inline-flex items-center gap-1 text-sm font-semibold hover:underline"
+                >
+                  {g.link.label}
+                  <ArrowRight className="size-4" aria-hidden />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <section className="mx-auto mt-10 max-w-4xl rounded-2xl border bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-bold md:text-2xl">{c.sendingOrg.title}</h2>
+          <dl className="mt-4 divide-y">
+            {c.sendingOrg.items.map((s) => (
+              <div key={s.route} className="grid gap-1 py-3 md:grid-cols-[12rem_1fr] md:gap-4">
+                <dt className="font-bold">{s.route}</dt>
+                <dd className="text-sm leading-relaxed text-gray-700 md:text-base">{s.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="bg-brand-soft/60 mt-4 rounded-lg p-4 text-sm leading-relaxed text-gray-700">
+            {c.sendingOrg.note}
+          </p>
+        </section>
+      </Container>
 
       {/* Industries */}
       <Container className="py-12 md:py-16">

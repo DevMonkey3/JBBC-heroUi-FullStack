@@ -91,9 +91,9 @@ export const pageSeo = {
   },
   bangladesh: {
     path: "/bangladesh-jinzai",
-    title: "バングラデシュ人材の採用ならJBBC｜特定技能・技能実習・高度人材",
+    title: "バングラデシュ人材の採用・紹介｜特定技能・登録支援機関",
     description:
-      "バングラデシュ人材を採用するメリット、特定技能・技能実習（育成就労）・技人国の3つのルート、対象分野、採用までの流れ、費用の考え方、入国後の定着支援までを一つのページで解説。東京・ダッカの自社拠点を持つJBBCがご案内します。",
+      "バングラデシュ人材の採用・紹介ならJBBC。特定技能・技能実習（育成就労）・技人国の3つのルート、対象分野、採用の流れと費用、送り出し機関の選び方、入国後の定着支援まで解説。有料職業紹介・登録支援機関の許可と、グループの政府認定送出機関で一貫対応します。",
   },
   ikusei: {
     path: "/ikusei-shuro",
@@ -115,6 +115,13 @@ export type PageKey = keyof typeof pageSeo;
 export const titleTemplate = `%s｜${siteConfig.name} (${siteConfig.brandEn})`;
 export const withBrand = (title: string) => titleTemplate.replace("%s", title);
 
+export const shareImage = {
+  url: siteConfig.ogImage,
+  width: 1200,
+  height: 630,
+  alt: siteConfig.legalNameJa,
+};
+
 /** Build Next.js metadata for a page defined in pageSeo. */
 export function pageMetadata(key: PageKey, extra: Metadata = {}): Metadata {
   const page = pageSeo[key];
@@ -123,15 +130,22 @@ export function pageMetadata(key: PageKey, extra: Metadata = {}): Metadata {
     title: page.title,
     description: page.description,
     alternates: { canonical: url },
+    // A page's openGraph/twitter objects replace the layout's whole, so the
+    // shared site name, locale and share image are repeated here.
     openGraph: {
       title: withBrand(page.title),
       description: page.description,
       url,
       type: "website",
+      siteName: siteConfig.legalNameJa,
+      locale: siteConfig.locale,
+      images: [shareImage],
     },
     twitter: {
+      card: "summary_large_image",
       title: withBrand(page.title),
       description: page.description,
+      images: [siteConfig.ogImage],
     },
     ...extra,
   };
